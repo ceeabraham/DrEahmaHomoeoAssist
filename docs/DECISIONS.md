@@ -21,6 +21,8 @@
 
 ## Phase 0 decisions still required
 
+Detailed research and recommendations are in [Phase 0](PHASE_0.md).
+
 1. Select the final on-device model for Lite mode after evaluating size, RAM/storage requirements, speed, and Tamil support.
 2. Select the Pro online AI provider and document its privacy terms, data-retention behavior, and explicit-consent flow.
 3. Confirm monthly/yearly pricing and whether a weekly plan is also required.
