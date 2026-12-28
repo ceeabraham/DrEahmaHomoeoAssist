@@ -26,6 +26,7 @@ Objectives:
 - Create the Android/Kotlin/Jetpack Compose project.
 - Implement Material 3 template, Cherry branding, top app bar, and permanent bottom navigation.
 - Create Room schema for patients, cases, symptoms, visits, prescriptions, payments, and app settings.
+- Define Room entity relationships, required-field validation, and audit records for patient data deletion.
 - Implement MVVM and Repository pattern.
 - Implement feature flags for Free/Lite/Pro without production billing activation.
 - Preserve form data during navigation and add unsaved-changes warnings.
@@ -44,13 +45,14 @@ Objectives:
 - Implement DOB/age handling and alternate contact.
 - Implement Case Taking with dynamic symptom cards.
 - Implement Save Draft and Save Case.
-- Implement patient editing and confirmed deletion with related-data warnings.
+- Implement patient editing and admin/doctor-authorized deletion with doctor signature or acknowledgement, related-data warnings, and an audit record.
 
 Exit criteria:
 
 - Draft/final saving does not lose form data.
 - DOB and age flows work independently.
 - Symptom cards can be added, edited, and removed.
+- Patient deletion cannot complete without admin/doctor authorization and doctor signature or acknowledgement.
 
 ## Phase 3 — Structured symptoms, visits, and follow-up inheritance
 

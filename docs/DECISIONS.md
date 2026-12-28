@@ -9,6 +9,9 @@
 | Default branch | `main` |
 | Initial commit | Documentation and implementation plan only |
 | Reference repository | `ceeabraham/HomoeoAssist` remains reference-only and is not modified |
+| Deployment scope | Single doctor and single device for the current phase; multi-user and cloud sync are out of scope unless explicitly requested |
+| Data model and validation | Entity relationships, required fields, and deletion/audit rules are included in implementation |
+| Patient data deletion | Restricted to admin/doctor authorization with doctor signature or acknowledgement, related-data warnings, and an audit record |
 | Pro plan | Pro includes Lite offline AI features plus online advanced AI |
 | Lite AI | Quantized on-device model approach; final model selected after Tamil accuracy, RAM, storage, and size testing |
 | Pro AI provider | Selected in Phase 0 after provider comparison, privacy-terms review, and explicit data-consent design |
@@ -24,6 +27,7 @@
 4. Complete repertory source legal review for the target release countries.
 5. Complete OCR cleanup, structured-data validation, and clinical validation for the repertory import pipeline.
 6. Confirm backup encryption, PIN/biometric security, and data-export requirements.
+7. Define the doctor signature or acknowledgement mechanism for admin-authorized patient data deletion.
 
 ## Paid-plan rule
 

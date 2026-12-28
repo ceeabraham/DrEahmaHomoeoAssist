@@ -15,6 +15,7 @@ This is a target specification, not a statement that all features are implemente
 - Architecture: MVVM with Repository pattern
 - Languages: English and Tamil
 - Target user: Dr. Abraham, homeopathic practitioner
+- Deployment scope: single doctor and single device for the current phase; multi-user and cloud sync are out of scope unless explicitly requested
 - Core operation: offline-first
 - Optional AI: on-device or online provider
 - Project type: clinical management and doctor decision-support application
@@ -87,7 +88,7 @@ The application should reduce paperwork while keeping the qualified practitioner
 - Save Draft
 - Save Case
 
-Patient editing and confirmed deletion with related-data warnings are included.
+Patient editing is included. Patient data deletion requires admin/doctor authorization, doctor signature or acknowledgement, related-data warnings, and an audit record. The signature mechanism is defined during implementation.
 
 ## 6. Visits and follow-ups
 
@@ -250,6 +251,7 @@ Confirmed plan rule: **Pro includes Lite features as well as online advanced AI.
 
 - Android, Kotlin, and Jetpack Compose
 - Room SQLite
+- Room entity relationships, required-field validation, and audit records for patient data deletion
 - MVVM and Repository pattern
 - Separate repertory/clinical knowledge layer
 - Configurable AI provider interface
@@ -264,6 +266,7 @@ Confirmed plan rule: **Pro includes Lite features as well as online advanced AI.
 - No guaranteed cure or unsupported medical claims.
 - Emergency/red-flag symptoms must receive urgent-care guidance.
 - Patient data must not leave the device without explicit consent.
+- Patient data deletion requires admin/doctor authorization, doctor signature or acknowledgement, related-data warnings, and an audit record.
 - AI responses must include sources and doctor-review requirements where applicable.
 
 ## 16. Acceptance criteria
@@ -276,4 +279,6 @@ Confirmed plan rule: **Pro includes Lite features as well as online advanced AI.
 - Every prescription passes mandatory review.
 - Reports reconcile with saved database records.
 - Patient data is not sent externally without explicit consent.
+- The current deployment scope is single doctor and single device.
+- Patient data deletion requires admin/doctor authorization, doctor signature or acknowledgement, related-data warnings, and an audit record.
 - Paid plans are activated only after code review and full testing.
