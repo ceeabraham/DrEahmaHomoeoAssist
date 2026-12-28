@@ -40,6 +40,7 @@ The application should reduce paperwork while keeping the qualified practitioner
 ### Application template
 
 - Cherry logo
+- Splash screen with Cherry/Dr Eahma branding and application title
 - Top bar title: **Dr Eahma - HomoeoAssist**
 - Light cyan background
 - Navy text
@@ -58,8 +59,8 @@ The application should reduce paperwork while keeping the qualified practitioner
 
 ### Navigation behavior
 
-- Android Back returns to the previous screen.
-- Back on the main/home screen displays an exit confirmation.
+- Android Back returns to the previous page/screen and does not close the application during navigation.
+- Back on the main/home screen displays an exit confirmation before the application can close.
 - Form data is preserved during navigation.
 - Forms display an unsaved-changes warning where necessary.
 
@@ -273,6 +274,8 @@ Confirmed plan rule: **Pro includes Lite features as well as online advanced AI.
 
 - Tamil and English queries are understood in testing.
 - The standard top bar and permanent bottom navigation work on all main screens.
+- Splash screen is displayed with Cherry/Dr Eahma branding.
+- Android Back navigates to the previous page without closing the app; only main/home Back shows exit confirmation.
 - Draft/final saving and Back navigation do not lose form data.
 - Previous symptoms automatically appear in later visits.
 - New symptoms carry forward into future follow-ups.

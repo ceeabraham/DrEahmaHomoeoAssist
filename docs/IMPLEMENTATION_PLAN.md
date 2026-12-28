@@ -25,6 +25,8 @@ Objectives:
 
 - Create the Android/Kotlin/Jetpack Compose project.
 - Implement Material 3 template, Cherry branding, top app bar, and permanent bottom navigation.
+- Implement splash screen with Cherry/Dr Eahma branding and application title.
+- Implement Android Back navigation to previous screens with exit confirmation only on the main/home screen.
 - Create Room schema for patients, cases, symptoms, visits, prescriptions, payments, and app settings.
 - Define Room entity relationships, required-field validation, and audit records for patient data deletion.
 - Implement MVVM and Repository pattern.
@@ -35,7 +37,7 @@ Exit criteria:
 
 - Main navigation works on all main screens.
 - Room schema migrations and basic DAO tests pass.
-- Back navigation and draft preservation behave as specified.
+- Splash screen, Back navigation, and draft preservation behave as specified; Back does not close the app except confirmed exit from main/home.
 
 ## Phase 2 — Two-step New Case flow
 
