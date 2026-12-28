@@ -4,8 +4,8 @@ Android clinical management and doctor decision-support application for Dr. Abra
 
 ## Status
 
-- Initial repository content: specification, confirmed decisions, repertory source notes, and implementation plan.
-- No application features are implemented in the initial commit.
+- Phase 1 scaffold includes the Android/Kotlin/Compose project, Room schema, MVVM/Repository, splash screen, bottom navigation, back/exit handling, and feature flags.
+- Initial repository content also includes the specification, confirmed decisions, repertory source notes, and implementation plan.
 - Paid-plan activation is disabled until code review, full testing, and explicit approval.
 - The existing `ceeabraham/HomoeoAssist` repository is reference material only and is not modified.
 
@@ -17,6 +17,12 @@ Android clinical management and doctor decision-support application for Dr. Abra
 - MVVM with Repository pattern
 - Offline-first operation
 - English and Tamil support
+
+## Build and verification
+
+- `./gradlew testDebugUnitTest assembleDebug`
+- `./gradlew assembleDebugAndroidTest`
+- `./gradlew lintDebug`
 
 ## Documentation
 

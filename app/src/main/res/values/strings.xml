@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dr Eahma HomoeoAssist</string>
+    <string name="app_title">Dr Eahma - HomoeoAssist</string>
+    <string name="cherry_brand">Cherry</string>
+    <string name="nav_new_case">New Case</string>
+    <string name="nav_follow_ups">Follow-ups</string>
+    <string name="nav_repertory">Repertory</string>
+    <string name="nav_ask_dr_eahma">Ask Dr. Eahma</string>
+    <string name="nav_reports">Reports</string>
+    <string name="exit_title">Exit Dr Eahma?</string>
+    <string name="exit_message">Do you want to close the application?</string>
+    <string name="exit_confirm">Exit</string>
+    <string name="exit_cancel">Cancel</string>
+    <string name="new_case_name_hint">Patient name</string>
+    <string name="save_draft">Save Draft</string>
+    <string name="saved_patients">Saved patients: %1$d</string>
+    <string name="phase_two_placeholder">Case taking and symptom cards will be added in Phase 2.</string>
+    <string name="follow_ups_placeholder">Visit history and follow-up tracking will be added in Phase 3.</string>
+    <string name="repertory_placeholder">Offline repertory search will be added after validated data import.</string>
+    <string name="ask_dr_eahma_placeholder">Bilingual AI assistant will be added after provider approval.</string>
+    <string name="reports_placeholder">Clinic reports will be generated from saved Room data.</string>
+</resources>

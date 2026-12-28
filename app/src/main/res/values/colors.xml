@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cyan_background">#E0F7FA</color>
+    <color name="navy_text">#0D2540</color>
+    <color name="cyan_primary">#00838F</color>
+    <color name="white">#FFFFFF</color>
+</resources>

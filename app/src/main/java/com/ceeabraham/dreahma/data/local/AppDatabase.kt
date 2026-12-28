@@ -1,0 +1,44 @@
+package com.ceeabraham.dreahma.data.local
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+
+@Database(
+    entities = [
+        Patient::class,
+        CaseEntity::class,
+        SymptomEntity::class,
+        VisitEntity::class,
+        VisitSymptomEntity::class,
+        PrescriptionEntity::class,
+        PrescriptionItemEntity::class,
+        PaymentEntity::class,
+        AppSettingsEntity::class,
+        PatientDeletionAuditEntity::class
+    ],
+    version = 1,
+    exportSchema = false
+)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun patientDao(): PatientDao
+    abstract fun clinicDao(): ClinicDao
+    abstract fun patientDeletionAuditDao(): PatientDeletionAuditDao
+    abstract fun appSettingsDao(): AppSettingsDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: AppDatabase? = null
+
+        fun getInstance(context: Context): AppDatabase {
+            return INSTANCE ?: synchronized(this) {
+                INSTANCE ?: Room.databaseBuilder(
+                    context.applicationContext,
+                    AppDatabase::class.java,
+                    "dr_eahma.db"
+                ).build().also { INSTANCE = it }
+            }
+        }
+    }
+}
