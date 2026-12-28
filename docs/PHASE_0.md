@@ -1,6 +1,6 @@
 # Phase 0 — Decisions, Sources, and Safety Baseline
 
-Status: in progress. This document records research and recommendations. It does not approve production AI usage, patient-data transfer, or paid-plan activation.
+Status: user decisions confirmed; provider selection and external legal/clinical reviews remain open. This document does not approve production AI usage, patient-data transfer, or paid-plan activation.
 
 Legal and clinical review must be completed by qualified professionals. This document is not legal or medical advice.
 
@@ -14,7 +14,7 @@ Legal and clinical review must be completed by qualified professionals. This doc
 
 ## 2. Lite on-device AI
 
-Recommendation: evaluate quantized **Gemma 4 E2B using LiteRT-LM** for broader Android device support. AICore/Gemini Nano can be evaluated separately as a device-specific option.
+Confirmed evaluation candidate: quantized **Gemma 4 E2B using LiteRT-LM** for broader Android device support. AICore/Gemini Nano can be evaluated separately as a device-specific option. Final model selection still requires device testing.
 
 Official source notes:
 
@@ -33,7 +33,7 @@ Exit criterion: final model and target-device matrix approved.
 
 ## 3. Pro online AI provider
 
-Recommendation: do not select or enable a provider until privacy and legal review is complete. Patient data requires explicit consent and provider terms covering no training, zero data retention or approved retention, data processing terms, residency, and deletion.
+Confirmed approach: **privacy review first**. Do not select or enable a provider until privacy and legal review is complete. Patient data requires explicit consent and provider terms covering no training, zero data retention or approved retention, data processing terms, residency, and deletion.
 
 Research note: the Mistral privacy policy states that input and output are kept for thirty rolling days for abuse monitoring unless zero data retention is activated; training use is subject to opt-out. Standard API terms therefore require contract and configuration review before patient data is used: [Mistral Privacy Policy](https://legal.mistral.ai/terms/privacy-policy/).
 
@@ -66,26 +66,30 @@ Status: source selected; legal and clinical validation are external dependencies
 
 ## 5. Security, backup, and deletion authorization
 
-Recommendation:
+Confirmed approach:
 
 - Use Android Keystore-backed AES-GCM encryption for local backup and test restore.
 - Provide app lock with PIN/biometric options and keep patient data out of logs.
 - Require admin/doctor authorization for patient data deletion.
 - Show related-data warnings before deletion.
-- Record doctor signature or acknowledgement, timestamp, doctor identity, and audit event.
+- Record typed doctor acknowledgement, timestamp, doctor identity, and audit event.
 
-Pending decision: typed acknowledgement versus cryptographic digital signature for the doctor signature requirement.
+Confirmed signature mechanism: typed doctor acknowledgement. Cryptographic digital signature is not required for the current phase.
 
 ## 6. Pricing
 
-Recommendation: monthly and yearly plans first; weekly plan optional later. Production billing activation remains disabled until code review, full testing, and explicit approval.
+Confirmed: monthly and yearly plans first; weekly plan optional later. Production billing activation remains disabled until code review, full testing, and explicit approval.
 
-Status: user confirmation required.
+## 7. Confirmed user decisions
 
-## 7. User confirmations needed
+1. Gemma 4 E2B/LiteRT-LM is the Lite evaluation candidate.
+2. Pro provider evaluation starts with privacy review; no provider is selected or enabled yet.
+3. Monthly and yearly pricing is confirmed; weekly is optional later.
+4. Patient data deletion uses typed doctor acknowledgement with timestamp and audit record.
 
-1. Approve Gemma 4 E2B/LiteRT-LM as the Lite evaluation candidate.
-2. Confirm Pro provider evaluation criteria and whether Mistral enterprise/ZDR should be evaluated first.
-3. Confirm monthly/yearly pricing and whether a weekly plan is required.
-4. Confirm the patient-deletion doctor signature mechanism.
-5. Arrange legal and clinical review for the repertory source.
+## 8. Remaining Phase 0 items
+
+1. Complete Lite model/device evaluation and final selection.
+2. Complete Pro provider privacy/legal review and select the provider.
+3. Arrange repertory legal and clinical review.
+4. Confirm backup encryption and data-export requirements.

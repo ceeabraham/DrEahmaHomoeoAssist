@@ -11,25 +11,23 @@
 | Reference repository | `ceeabraham/HomoeoAssist` remains reference-only and is not modified |
 | Deployment scope | Single doctor and single device for the current phase; multi-user and cloud sync are out of scope unless explicitly requested |
 | Data model and validation | Entity relationships, required fields, and deletion/audit rules are included in implementation |
-| Patient data deletion | Restricted to admin/doctor authorization with doctor signature or acknowledgement, related-data warnings, and an audit record |
+| Patient data deletion | Restricted to admin/doctor authorization with typed doctor acknowledgement, related-data warnings, timestamp, and audit record |
 | Pro plan | Pro includes Lite offline AI features plus online advanced AI |
-| Lite AI | Quantized on-device model approach; final model selected after Tamil accuracy, RAM, storage, and size testing |
-| Pro AI provider | Selected in Phase 0 after provider comparison, privacy-terms review, and explicit data-consent design |
+| Lite AI evaluation | Gemma 4 E2B quantized via LiteRT-LM; final model selected after Tamil accuracy, RAM/storage, speed, and size testing |
+| Pro AI provider | Privacy review first; no provider selected or enabled until privacy/legal review |
+| Pricing | Monthly and yearly plans first; weekly plan optional later |
 | Repertory scope | Full offline repertory, separate from AI and available in the Free plan |
 | Primary repertory source | Kent's Repertory, 1897 edition, two volumes, Public Domain Mark at Internet Archive |
 | Billing activation | Disabled during coding and testing; production activation only after code review, full testing, and explicit approval |
 
-## Phase 0 decisions still required
+## Remaining Phase 0 items
 
 Detailed research and recommendations are in [Phase 0](PHASE_0.md).
 
-1. Select the final on-device model for Lite mode after evaluating size, RAM/storage requirements, speed, and Tamil support.
-2. Select the Pro online AI provider and document its privacy terms, data-retention behavior, and explicit-consent flow.
-3. Confirm monthly/yearly pricing and whether a weekly plan is also required.
-4. Complete repertory source legal review for the target release countries.
-5. Complete OCR cleanup, structured-data validation, and clinical validation for the repertory import pipeline.
-6. Confirm backup encryption, PIN/biometric security, and data-export requirements.
-7. Define the doctor signature or acknowledgement mechanism for admin-authorized patient data deletion.
+1. Complete Lite model/device evaluation and final selection.
+2. Complete Pro provider privacy/legal review and select the provider.
+3. Complete repertory legal and clinical review.
+4. Confirm backup encryption and data-export requirements.
 
 ## Paid-plan rule
 
