@@ -15,6 +15,7 @@ This is a target specification, not a statement that all features are implemente
 - Architecture: MVVM with Repository pattern
 - Languages: English and Tamil
 - Target user: Dr. Abraham, homeopathic practitioner
+- Deployment scope: single doctor and single device for the current phase; multi-user and cloud sync are out of scope unless explicitly requested
 - Core operation: offline-first
 - Optional AI: on-device or online provider
 - Project type: clinical management and doctor decision-support application
@@ -39,6 +40,7 @@ The application should reduce paperwork while keeping the qualified practitioner
 ### Application template
 
 - Cherry logo
+- Splash screen with Cherry/Dr Eahma branding and application title
 - Top bar title: **Dr Eahma - HomoeoAssist**
 - Light cyan background
 - Navy text
@@ -57,8 +59,8 @@ The application should reduce paperwork while keeping the qualified practitioner
 
 ### Navigation behavior
 
-- Android Back returns to the previous screen.
-- Back on the main/home screen displays an exit confirmation.
+- Android Back returns to the previous page/screen and does not close the application during navigation.
+- Back on the main/home screen displays an exit confirmation before the application can close.
 - Form data is preserved during navigation.
 - Forms display an unsaved-changes warning where necessary.
 
@@ -87,7 +89,7 @@ The application should reduce paperwork while keeping the qualified practitioner
 - Save Draft
 - Save Case
 
-Patient editing and confirmed deletion with related-data warnings are included.
+Patient editing is included. Patient data deletion requires admin/doctor authorization, doctor signature or acknowledgement, related-data warnings, and an audit record. The signature mechanism is defined during implementation.
 
 ## 6. Visits and follow-ups
 
@@ -250,6 +252,7 @@ Confirmed plan rule: **Pro includes Lite features as well as online advanced AI.
 
 - Android, Kotlin, and Jetpack Compose
 - Room SQLite
+- Room entity relationships, required-field validation, and audit records for patient data deletion
 - MVVM and Repository pattern
 - Separate repertory/clinical knowledge layer
 - Configurable AI provider interface
@@ -264,16 +267,21 @@ Confirmed plan rule: **Pro includes Lite features as well as online advanced AI.
 - No guaranteed cure or unsupported medical claims.
 - Emergency/red-flag symptoms must receive urgent-care guidance.
 - Patient data must not leave the device without explicit consent.
+- Patient data deletion requires admin/doctor authorization, doctor signature or acknowledgement, related-data warnings, and an audit record.
 - AI responses must include sources and doctor-review requirements where applicable.
 
 ## 16. Acceptance criteria
 
 - Tamil and English queries are understood in testing.
 - The standard top bar and permanent bottom navigation work on all main screens.
+- Splash screen is displayed with Cherry/Dr Eahma branding.
+- Android Back navigates to the previous page without closing the app; only main/home Back shows exit confirmation.
 - Draft/final saving and Back navigation do not lose form data.
 - Previous symptoms automatically appear in later visits.
 - New symptoms carry forward into future follow-ups.
 - Every prescription passes mandatory review.
 - Reports reconcile with saved database records.
 - Patient data is not sent externally without explicit consent.
+- The current deployment scope is single doctor and single device.
+- Patient data deletion requires admin/doctor authorization, doctor signature or acknowledgement, related-data warnings, and an audit record.
 - Paid plans are activated only after code review and full testing.
